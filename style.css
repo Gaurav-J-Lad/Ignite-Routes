@@ -1,0 +1,361 @@
+:root {
+  --color-brand--1: #ff3d00; /* fiery red */
+  --color-brand--2: #ff9100; /* sunset orange */
+
+  --color-dark--1: #1a1a1a; /* dark sidebar */
+  --color-dark--2: #2c2c2c; /* dark workout cards */
+  --color-light--1: #bbb; /* lighter gray text */
+  --color-light--2: #eee; /* main text */
+  --color-light--3: #3a3a3a; /* input background */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  color: var(--color-light--2);
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh; /* ✅ allow full page scroll */
+  overscroll-behavior-y: none;
+
+  background-image: linear-gradient(to right top, #ff3d00, #ff9100, #ff6f00);
+  padding: 2.5rem;
+
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap; /* ✅ allows wrapping instead of forcing height */
+  overflow-x: hidden;
+}
+
+/* ==================== */
+/* BRAND HEADER */
+/* ==================== */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4rem;
+  padding: 1rem 0;
+  border-bottom: 2px solid rgba(255, 145, 0, 0.4);
+}
+
+.brand__icon {
+  font-size: 3.6rem;
+  margin-right: 1rem;
+  animation: flicker 1.5s infinite alternate;
+}
+
+.brand__name {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  background: linear-gradient(
+    90deg,
+    var(--color-brand--1),
+    var(--color-brand--2)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--color-brand--1); /* fallback */
+  text-shadow: 0 0.3rem 0.8rem rgba(255, 61, 0, 0.4);
+}
+
+/* 🔥 Flicker animation for flame icon */
+@keyframes flicker {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==================== */
+/* SIDEBAR */
+/* ==================== */
+.sidebar {
+  flex-basis: 45rem;
+  background-color: var(--color-dark--1);
+  padding: 3rem 5rem 4rem 5rem;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.6);
+  min-width: 28rem;
+  max-height: none; /* ✅ let it expand naturally */
+}
+
+.workouts {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto; /* ✅ scrollable inside if too many workouts */
+  overflow-x: hidden;
+  padding-right: 0.5rem;
+}
+
+.workouts::-webkit-scrollbar {
+  width: 0.6rem;
+}
+.workouts::-webkit-scrollbar-thumb {
+  background: rgba(255, 145, 0, 0.6);
+  border-radius: 4px;
+}
+
+/* ==================== */
+/* WORKOUT CARD */
+/* ==================== */
+.workout {
+  position: relative;
+  background-color: var(--color-dark--2);
+  border-radius: 8px;
+  padding: 1.5rem 2.25rem;
+  margin-bottom: 1.75rem;
+  cursor: pointer;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem 1.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.5);
+}
+.workout--running {
+  border-left: 5px solid var(--color-brand--2);
+}
+.workout--cycling {
+  border-left: 5px solid var(--color-brand--1);
+}
+
+.workout__title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  grid-column: 1 / -1;
+  color: var(--color-light--2);
+}
+
+.workout__details {
+  display: flex;
+  align-items: baseline;
+}
+
+.workout__icon {
+  font-size: 1.8rem;
+  margin-right: 0.2rem;
+  height: 0.28rem;
+}
+
+.workout__value {
+  font-size: 1.5rem;
+  margin-right: 0.5rem;
+}
+
+.workout__unit {
+  font-size: 1.1rem;
+  color: var(--color-light--1);
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+/* Cross Button (❌) */
+.workout__delete {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  font-size: 1.6rem;
+  color: var(--color-light--1);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.workout__delete:hover {
+  color: var(--color-brand--1);
+}
+
+/* ==================== */
+/* FORM */
+/* ==================== */
+.form {
+  background-color: var(--color-dark--2);
+  border-radius: 8px;
+  padding: 1.5rem 2.75rem;
+  margin-bottom: 1.75rem;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2.5rem;
+
+  transition: all 0.5s, transform 1ms;
+}
+
+.form.hidden {
+  transform: translateY(-30rem);
+  height: 0;
+  padding: 0 2.25rem;
+  margin-bottom: 0;
+  opacity: 0;
+}
+
+.form__row {
+  display: flex;
+  align-items: center;
+}
+
+.form__row--hidden {
+  display: none;
+}
+
+.form__label {
+  flex: 0 0 50%;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.form__input {
+  width: 100%;
+  padding: 0.3rem 1.1rem;
+  font-family: inherit;
+  font-size: 1.4rem;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--color-light--3);
+  color: var(--color-light--2);
+  transition: all 0.2s;
+}
+
+.form__input:focus {
+  outline: none;
+  background-color: #555;
+  border: 1px solid var(--color-brand--1);
+}
+
+.form__btn {
+  display: none;
+}
+
+/* ==================== */
+/* MAP */
+/* ==================== */
+#map {
+  flex: 1;
+  min-height: 40rem;
+  border-radius: 12px;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.5);
+}
+
+/* ==================== */
+/* POPUP */
+/* ==================== */
+.leaflet-popup .leaflet-popup-content-wrapper {
+  background-color: var(--color-dark--1);
+  color: var(--color-light--2);
+  border-radius: 8px;
+  padding-right: 0.6rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.6);
+}
+
+.leaflet-popup .leaflet-popup-content {
+  font-size: 1.5rem;
+}
+
+.leaflet-popup .leaflet-popup-tip {
+  background-color: var(--color-dark--1);
+}
+
+.running-popup .leaflet-popup-content-wrapper {
+  border-left: 5px solid var(--color-brand--2);
+}
+.cycling-popup .leaflet-popup-content-wrapper {
+  border-left: 5px solid var(--color-brand--1);
+}
+
+/* ==================== */
+/* RESPONSIVE DESIGN */
+/* ==================== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  body {
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 2rem 3rem;
+  }
+
+  #map {
+    width: 100%;
+    height: 50vh;
+    margin-top: 2rem;
+  }
+
+  .workout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobiles */
+@media (max-width: 600px) {
+  html {
+    font-size: 55%;
+  }
+
+  .brand__name {
+    font-size: 2.2rem;
+  }
+  .brand__icon {
+    font-size: 2.8rem;
+  }
+
+  .sidebar {
+    padding: 1.5rem 2rem;
+  }
+
+  .workout {
+    grid-template-columns: 1fr;
+    padding: 1.2rem 1.5rem;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    height: auto;
+  }
+
+  #map {
+    height: 40vh;
+  }
+}
+
+/* Small Mobiles */
+@media (max-width: 400px) {
+  html {
+    font-size: 50%;
+  }
+
+  .brand__name {
+    font-size: 1.8rem;
+  }
+}
